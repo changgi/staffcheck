@@ -160,7 +160,9 @@
 "만든 사람": "Made by",
 "© 2026 송창기 · MIT License · 개인정보 처리 없음": "© 2026 Song Chang-gi · MIT License · no personal data",
 "버전": "Version",
-"· 외부 CDN 0 · 정적 페이지": "· zero external CDN · static page"
+"· 외부 CDN 0 · 정적 페이지": "· zero external CDN · static page",
+"한빛문화재단 기록관": "Hanbit Culture Foundation",
+"보완 필요": "Thin"
   };
   var RULES = [];
   var TITLE_EN = "Staffcheck — is anyone actually posted there?";

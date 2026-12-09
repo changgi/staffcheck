@@ -1,0 +1,16 @@
+{
+  "name": "staffcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Staffcheck — 기관별 기록물관리 전문요원 배치·정원·업무분장 대장을 여덟 신호로 판정하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

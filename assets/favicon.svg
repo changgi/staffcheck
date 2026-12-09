@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Staffcheck">
+<rect width="64" height="64" rx="13" fill="#1f3f4d"/>
+<rect x="12" y="12" width="20" height="26" rx="3" fill="#dfebef"/>
+<path d="M17 20h10M17 26h10M17 32h6" stroke="#1f3f4d" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="42" cy="26" r="7" fill="#8a3b2a"/>
+<path d="M31 47c0-6 5-10 11-10s11 4 11 10z" fill="#8a3b2a"/>
+</svg>

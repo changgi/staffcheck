@@ -1,5 +1,5 @@
-/* Staffcheck — 기록물관리 전문요원 배치 판정 */
-   어휘: 대화 기록의 서늘한 종이, 깊은 청록 잉크, 경고의 붉은 표시. 숫자는 tabular-nums. */
+/* Staffcheck — 기록물관리 전문요원 배치 판정
+   어휘: 기록의 종이, 깊은 청록 잉크, 경고의 붉은 표시. 숫자는 tabular-nums. */
 
 :root {
   --paper: #eef1f4;

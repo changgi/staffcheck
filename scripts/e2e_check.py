@@ -182,11 +182,18 @@ def main() -> int:
         if shots:
             page2.screenshot(path=str(shots / "staffcheck-01-bad-en-1920.png"), full_page=True)
 
+        en_m = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        ep = en_m.new_page()
+        ep.goto(url + "?lang=en", wait_until="load")
+        ep.wait_for_timeout(1500)
+        over_en = ep.evaluate("() => { const vw = window.innerWidth; let max = 0; const clipped = (el) => { let n = el.parentElement; while (n && n !== document.body) { const s = getComputedStyle(n); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') return true; n = n.parentElement; } return false; }; for (const el of document.body.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width <= 0) continue; if (clipped(el)) continue; max = Math.max(max, r.right - vw); } return Math.round(max); }")
+        check("영문 390px 넘침 0", over_en <= 0, f"{over_en}px")
+
         m = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         mp = m.new_page()
         mp.goto(url, wait_until="load")
         mp.wait_for_timeout(1200)
-        over = mp.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth")
+        over = mp.evaluate("() => { const vw = window.innerWidth; let max = 0; const clipped = (el) => { let n = el.parentElement; while (n && n !== document.body) { const s = getComputedStyle(n); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') return true; n = n.parentElement; } return false; }; for (const el of document.body.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width <= 0) continue; if (clipped(el)) continue; max = Math.max(max, r.right - vw); } return Math.round(max); }")
         check("390px 넘침 0", over <= 0, f"{over}px")
         if shots:
             mp.screenshot(path=str(shots / "staffcheck-01-bad-390.png"), full_page=True)
